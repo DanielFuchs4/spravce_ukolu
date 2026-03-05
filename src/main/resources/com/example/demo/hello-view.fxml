@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="423.0" prefWidth="326.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <MenuBar>
+     <menus>
+       <Menu mnemonicParsing="false" text="File">
+         <items>
+           <MenuItem mnemonicParsing="false" text="Close" />
+         </items>
+       </Menu>
+       <Menu mnemonicParsing="false" text="Edit">
+         <items>
+           <MenuItem mnemonicParsing="false" text="Delete" />
+         </items>
+       </Menu>
+       <Menu mnemonicParsing="false" text="Help">
+         <items>
+           <MenuItem mnemonicParsing="false" text="About" />
+         </items>
+       </Menu>
+     </menus>
+   </MenuBar>
+   <Label fx:id="NadpisLabel" text="Správce školních úkolů">
+      <font>
+         <Font name="System Bold" size="12.0" />
+      </font>
+   </Label>
+   <TextField fx:id="UkolyTextField" prefHeight="25.0" prefWidth="332.0" />
+   <HBox prefHeight="100.0" prefWidth="200.0">
+      <children>
+         <RadioButton fx:id="MatRadioButton" mnemonicParsing="false" text="MAT">
+            <HBox.margin>
+               <Insets right="10.0" />
+            </HBox.margin>
+            <padding>
+               <Insets right="10.0" />
+            </padding>
+         </RadioButton>
+         <RadioButton fx:id="CjRadioButton" mnemonicParsing="false" text="ČJ">
+            <padding>
+               <Insets right="10.0" />
+            </padding>
+         </RadioButton>
+         <RadioButton fx:id="AnjRadioButton" mnemonicParsing="false" text="ANJ" />
+      </children>
+   </HBox>
+   <HBox prefHeight="100.0" prefWidth="200.0">
+      <children>
+         <RadioButton fx:id="NizkaRadioButton" mnemonicParsing="false" text="NÍZKÁ">
+            <padding>
+               <Insets right="10.0" />
+            </padding>
+         </RadioButton>
+         <RadioButton fx:id="StredniRadioButton" mnemonicParsing="false" text="STŘEDNÍ">
+            <padding>
+               <Insets right="10.0" />
+            </padding>
+         </RadioButton>
+         <RadioButton fx:id="VysokaRadioButton" mnemonicParsing="false" text="VYSOKÁ" />
+      </children>
+   </HBox>
+   <CheckBox fx:id="SplnenoCheckBox" mnemonicParsing="false" prefHeight="17.0" prefWidth="307.0" text="splněno" />
+    <Button fx:id="PridatButton" onAction="#onPridatButtonClick" text="Přidat úkol" />
+   <ListView fx:id="UkolyListView" prefHeight="341.0" prefWidth="286.0" />
+   <Label fx:id="DetailLabel" prefHeight="17.0" prefWidth="338.0" text="Detail: " />
+</VBox>
