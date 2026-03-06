@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -7,7 +8,7 @@ import javafx.scene.control.*;
 
 public class HelloController {
     @FXML
-    private Label DetailLabel, NadpisLabel;
+    private Label DetailLabel, NadpisLabel, spatneJmenoLabel, spatnyPredmetLabel, spatnaObtiznostLabel;
     @FXML
     private Button PridatButton;
     @FXML
@@ -18,6 +19,9 @@ public class HelloController {
     private TextField UkolyTextField;
     @FXML
     private ListView<Ukol> UkolyListView;
+    @FXML
+    private MenuItem konecMenuItem,showAllMenuItem,ShowFinishedMenuItem,ShowNotFinishedMenuItem;
+    @FXML
 
     ObservableList<Ukol> seznam = FXCollections.observableArrayList();
 
@@ -27,18 +31,81 @@ public class HelloController {
     }
 
 
-
+    @FXML
     public void onPridatButtonClick(){
-        Ukol ukol = new Ukol();
 
-        ukol.setName(UkolyTextField.getText());
+        if (UkolyTextField.getText().equals("")){
+            spatneJmenoLabel.setText("Nezadal jste jméno!");
+        }else {
+            Ukol ukol = new Ukol();
 
+            ukol.setName(UkolyTextField.getText());
+
+            if (MatRadioButton.isSelected()) {
+                ukol.setPredmet(MatRadioButton.getText());
+            } else if (AnjRadioButton.isSelected()) {
+                ukol.setPredmet(AnjRadioButton.getText());
+            } else if (CjRadioButton.isSelected()) {
+                ukol.setPredmet(CjRadioButton.getText());
+            }
+
+            if (SplnenoCheckBox.isSelected()) {
+                ukol.setSplneno(true);
+            } else {
+                ukol.setSplneno(false);
+            }
+
+            if (VysokaRadioButton.isSelected()) {
+                ukol.setObtiznost(VysokaRadioButton.getText());
+            } else if (NizkaRadioButton.isSelected()) {
+                ukol.setObtiznost(NizkaRadioButton.getText());
+            } else if (StredniRadioButton.isSelected()) {
+                ukol.setObtiznost(StredniRadioButton.getText());
+            } else
+
+            seznam.add(ukol);
+
+            UkolyTextField.clear();
+
+            MatRadioButton.setSelected(false);
+            AnjRadioButton.setSelected(false);
+            CjRadioButton.setSelected(false);
+
+            SplnenoCheckBox.setSelected(false);
+
+            NizkaRadioButton.setSelected(false);
+            StredniRadioButton.setSelected(false);
+            VysokaRadioButton.setSelected(false);
+
+        }
+    }
+    @FXML
+    public void showDetailLabel(){
+        if (UkolyListView.getSelectionModel().getSelectedItem()==null){
+            DetailLabel.setText("Není vybraný žádný ůkol!!!");
+        }
+
+        Ukol ukol = UkolyListView.getSelectionModel().getSelectedItem();
+        DetailLabel.setText("Název: "+ukol.getName()+", Předmět: "+ukol.getPredmet()+", Priorita: "+ukol.getObtiznost());
+    }
+    @FXML
+    public void onSmazatButtonClick(){
+        Ukol ukol = UkolyListView.getSelectionModel().getSelectedItem();
+        UkolyListView.getItems().remove(ukol);
+    }
+
+    @FXML
+    public void onUpravitButtonClick(){
+        Ukol ukol = UkolyListView.getSelectionModel().getSelectedItem();
+        if (UkolyTextField.getText()!= ""){
+            ukol.setName(UkolyTextField.getText());
+        }
         if (MatRadioButton.isSelected()){
-            ukol.setObtiznost(MatRadioButton.getText());
+            ukol.setPredmet(MatRadioButton.getText());
         } else if (AnjRadioButton.isSelected()){
-            ukol.setObtiznost(AnjRadioButton.getText());
+            ukol.setPredmet(AnjRadioButton.getText());
         } else if (CjRadioButton.isSelected()){
-            ukol.setObtiznost(CjRadioButton.getText());
+            ukol.setPredmet(CjRadioButton.getText());
         }
 
         if (SplnenoCheckBox.isSelected()){
@@ -55,8 +122,56 @@ public class HelloController {
             ukol.setObtiznost(StredniRadioButton.getText());
         }
 
-        seznam.add(ukol);
+        UkolyListView.refresh();
+
     }
+
+    @FXML
+    public void onMouseClickDetail(){
+
+        Ukol ukol = UkolyListView.getSelectionModel().getSelectedItem();
+
+        UkolyTextField.setText(ukol.getName());
+
+        if (ukol.getPredmet().equals(MatRadioButton.getText())){
+            MatRadioButton.setSelected(true);
+            AnjRadioButton.setSelected(false);
+            CjRadioButton.setSelected(false);
+        } else if (ukol.getPredmet().equals(AnjRadioButton.getText())){
+            AnjRadioButton.setSelected(true);
+            CjRadioButton.setSelected(false);
+            MatRadioButton.setSelected(false);
+        } else if (ukol.getPredmet().equals(CjRadioButton.getText())){
+            CjRadioButton.setSelected(true);
+            MatRadioButton.setSelected(false);
+            AnjRadioButton.setSelected(false);
+        }
+
+        if (ukol.getObtiznost().equals(VysokaRadioButton.getText())){
+            VysokaRadioButton.setSelected(true);
+            StredniRadioButton.setSelected(false);
+            NizkaRadioButton.setSelected(false);
+        } else if (ukol.getObtiznost().equals(NizkaRadioButton.getText())){
+            NizkaRadioButton.setSelected(true);
+            StredniRadioButton.setSelected(false);
+            VysokaRadioButton.setSelected(false);
+        } else if (ukol.getObtiznost().equals(StredniRadioButton.getText())){
+            StredniRadioButton.setSelected(true);
+            NizkaRadioButton.setSelected(false);
+            VysokaRadioButton.setSelected(false);
+        }
+
+        if(ukol.getSplneno() == true){
+            SplnenoCheckBox.setSelected(true);
+        }
+
+    }
+
+    @FXML
+    public void closeButtonClick(){
+        Platform.exit();
+    }
+
 
 
 

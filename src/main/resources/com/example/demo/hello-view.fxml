@@ -1,29 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="423.0" prefWidth="326.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController">
+<VBox alignment="CENTER" prefHeight="423.0" prefWidth="326.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
    <MenuBar>
      <menus>
-       <Menu mnemonicParsing="false" text="File">
+       <Menu mnemonicParsing="false" text="Soubor">
          <items>
-           <MenuItem mnemonicParsing="false" text="Close" />
+           <MenuItem fx:id="konecMenuItem" mnemonicParsing="false" onAction="#closeButtonClick" text="Konec" />
          </items>
        </Menu>
-       <Menu mnemonicParsing="false" text="Edit">
+       <Menu mnemonicParsing="false" text="Zobrazit">
          <items>
-           <MenuItem mnemonicParsing="false" text="Delete" />
-         </items>
-       </Menu>
-       <Menu mnemonicParsing="false" text="Help">
-         <items>
-           <MenuItem mnemonicParsing="false" text="About" />
+           <MenuItem fx:id="ShowAllMenuItem" mnemonicParsing="false" text="Vše" />
+               <MenuItem fx:id="ShowNotFinishedMenuItem" mnemonicParsing="false" text="Pouze nesplněné" />
+               <MenuItem fx:id="ShowFinishedMenuItem" mnemonicParsing="false" text="Pouze splněné" />
          </items>
        </Menu>
      </menus>
@@ -33,7 +39,11 @@
          <Font name="System Bold" size="12.0" />
       </font>
    </Label>
-   <TextField fx:id="UkolyTextField" prefHeight="25.0" prefWidth="332.0" />
+   <TextField fx:id="UkolyTextField" prefHeight="25.0" prefWidth="332.0">
+      <VBox.margin>
+         <Insets bottom="-20.0" />
+      </VBox.margin></TextField>
+   <Label fx:id="spatneJmenoLabel" prefHeight="17.0" prefWidth="303.0" textFill="RED" />
    <HBox prefHeight="100.0" prefWidth="200.0">
       <children>
          <RadioButton fx:id="MatRadioButton" mnemonicParsing="false" text="MAT">
@@ -51,7 +61,11 @@
          </RadioButton>
          <RadioButton fx:id="AnjRadioButton" mnemonicParsing="false" text="ANJ" />
       </children>
+      <VBox.margin>
+         <Insets bottom="-15.0" />
+      </VBox.margin>
    </HBox>
+   <Label fx:id="spatnyPredmetLabel" prefHeight="17.0" prefWidth="343.0" textFill="RED" />
    <HBox prefHeight="100.0" prefWidth="200.0">
       <children>
          <RadioButton fx:id="NizkaRadioButton" mnemonicParsing="false" text="NÍZKÁ">
@@ -66,9 +80,37 @@
          </RadioButton>
          <RadioButton fx:id="VysokaRadioButton" mnemonicParsing="false" text="VYSOKÁ" />
       </children>
+      <VBox.margin>
+         <Insets bottom="-15.0" />
+      </VBox.margin>
    </HBox>
+   <Label fx:id="spatnaObtiznostLabel" prefHeight="17.0" prefWidth="301.0" textFill="RED" />
    <CheckBox fx:id="SplnenoCheckBox" mnemonicParsing="false" prefHeight="17.0" prefWidth="307.0" text="splněno" />
-    <Button fx:id="PridatButton" onAction="#onPridatButtonClick" text="Přidat úkol" />
-   <ListView fx:id="UkolyListView" prefHeight="341.0" prefWidth="286.0" />
-   <Label fx:id="DetailLabel" prefHeight="17.0" prefWidth="338.0" text="Detail: " />
+   <HBox prefHeight="100.0" prefWidth="200.0">
+      <children>
+          <Button fx:id="PridatButton" alignment="CENTER" onAction="#onPridatButtonClick" prefHeight="25.0" prefWidth="154.0" text="Přidat úkol">
+            <HBox.margin>
+               <Insets />
+            </HBox.margin></Button>
+         <Button fx:id="UpravitButton" mnemonicParsing="false" onAction="#onUpravitButtonClick" prefHeight="25.0" prefWidth="124.0" text="Upravit">
+            <HBox.margin>
+               <Insets left="10.0" />
+            </HBox.margin>
+         </Button>
+         <Button fx:id="SmazatButton" alignment="CENTER" onAction="#onSmazatButtonClick" prefHeight="25.0" prefWidth="127.0" text="Smazat">
+            <HBox.margin>
+               <Insets left="10.0" />
+            </HBox.margin>
+         </Button>
+         <Button alignment="CENTER" mnemonicParsing="false" onAction="#showDetailLabel" prefHeight="25.0" prefWidth="119.0" text="Detail" textAlignment="RIGHT">
+            <HBox.margin>
+               <Insets left="10.0" />
+            </HBox.margin></Button>
+      </children>
+   </HBox>
+   <ListView fx:id="UkolyListView" onMouseClicked="#onMouseClickDetail" prefHeight="341.0" prefWidth="286.0" />
+   <Label fx:id="DetailLabel" prefHeight="17.0" prefWidth="338.0">
+      <font>
+         <Font name="System Bold" size="14.0" />
+      </font></Label>
 </VBox>

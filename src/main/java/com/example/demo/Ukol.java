@@ -41,7 +41,7 @@ public class Ukol {
 
     @Override
     public String toString(){
-        return "Jméno: "+name+", Předmět: "+predmet+", Obtížnost: "+obtiznost+", Splněno: "+splneno;
+        return name+" ("+predmet+")";
     };
 
 }
