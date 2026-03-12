@@ -10,7 +10,7 @@ public class HelloController {
     @FXML
     private Label DetailLabel, NadpisLabel, spatneJmenoLabel, spatnyPredmetLabel, spatnaObtiznostLabel;
     @FXML
-    private Button PridatButton;
+    private Button PridatButton, UpravitButton, SmazatButton,DetailButton;
     @FXML
     private RadioButton MatRadioButton,AnjRadioButton,CjRadioButton,NizkaRadioButton,StredniRadioButton,VysokaRadioButton;
     @FXML
@@ -24,17 +24,24 @@ public class HelloController {
     @FXML
 
     ObservableList<Ukol> seznam = FXCollections.observableArrayList();
+    ObservableList<Ukol> seznamSplnene = FXCollections.observableArrayList();
+    ObservableList<Ukol> seznamNesplnene = FXCollections.observableArrayList();
+
+    @FXML
+    ToggleGroup toggleGroup = new ToggleGroup();
 
     @FXML
     public void initialize(){
         UkolyListView.setItems(seznam);
+        UpravitButton.setDisable(true);
+        SmazatButton.setDisable(true);
+        DetailButton.setDisable(true);
     }
 
 
     @FXML
     public void onPridatButtonClick(){
-
-        if (UkolyTextField.getText().equals("")){
+        if (UkolyTextField.getText().isEmpty()){
             spatneJmenoLabel.setText("Nezadal jste jméno!");
         }else {
             Ukol ukol = new Ukol();
@@ -61,9 +68,14 @@ public class HelloController {
                 ukol.setObtiznost(NizkaRadioButton.getText());
             } else if (StredniRadioButton.isSelected()) {
                 ukol.setObtiznost(StredniRadioButton.getText());
-            } else
-
+            }
+            if (SplnenoCheckBox.isSelected()) {
+                seznamSplnene.add(ukol);
+            } else {
+                seznamNesplnene.add(ukol);
+            }
             seznam.add(ukol);
+            spatneJmenoLabel.setText("");
 
             UkolyTextField.clear();
 
@@ -131,6 +143,10 @@ public class HelloController {
 
         Ukol ukol = UkolyListView.getSelectionModel().getSelectedItem();
 
+        DetailButton.setDisable(false);
+        SmazatButton.setDisable(false);
+        UpravitButton.setDisable(false);
+
         UkolyTextField.setText(ukol.getName());
 
         if (ukol.getPredmet().equals(MatRadioButton.getText())){
@@ -171,6 +187,22 @@ public class HelloController {
     public void closeButtonClick(){
         Platform.exit();
     }
+
+    @FXML
+    public void onJenomDokonceneButtonClick(){
+        UkolyListView.setItems(seznamSplnene);
+    }
+
+    @FXML
+    public void onJenomNeDokonceneButtonClick(){
+        UkolyListView.setItems(seznamNesplnene);
+    }
+
+    @FXML
+    public void onVsechnyButtonClick(){
+        UkolyListView.setItems(seznam);
+    }
+
 
 
 

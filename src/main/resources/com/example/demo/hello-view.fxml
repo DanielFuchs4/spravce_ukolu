@@ -1,20 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="423.0" prefWidth="326.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController">
+<VBox alignment="CENTER" prefHeight="423.0" prefWidth="326.0" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.HelloController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
@@ -27,9 +18,9 @@
        </Menu>
        <Menu mnemonicParsing="false" text="Zobrazit">
          <items>
-           <MenuItem fx:id="ShowAllMenuItem" mnemonicParsing="false" text="Vše" />
-               <MenuItem fx:id="ShowNotFinishedMenuItem" mnemonicParsing="false" text="Pouze nesplněné" />
-               <MenuItem fx:id="ShowFinishedMenuItem" mnemonicParsing="false" text="Pouze splněné" />
+           <MenuItem fx:id="ShowAllMenuItem" mnemonicParsing="false" onAction="#onVsechnyButtonClick" text="Vše" />
+               <MenuItem fx:id="ShowNotFinishedMenuItem" mnemonicParsing="false" onAction="#onJenomNeDokonceneButtonClick" text="Pouze nesplněné" />
+               <MenuItem fx:id="ShowFinishedMenuItem" mnemonicParsing="false" onAction="#onJenomDokonceneButtonClick" text="Pouze splněné" />
          </items>
        </Menu>
      </menus>
@@ -53,13 +44,16 @@
             <padding>
                <Insets right="10.0" />
             </padding>
+            <toggleGroup>
+               <ToggleGroup fx:id="predmet" />
+            </toggleGroup>
          </RadioButton>
-         <RadioButton fx:id="CjRadioButton" mnemonicParsing="false" text="ČJ">
+         <RadioButton fx:id="CjRadioButton" mnemonicParsing="false" text="ČJ" toggleGroup="$predmet">
             <padding>
                <Insets right="10.0" />
             </padding>
          </RadioButton>
-         <RadioButton fx:id="AnjRadioButton" mnemonicParsing="false" text="ANJ" />
+         <RadioButton fx:id="AnjRadioButton" mnemonicParsing="false" text="ANJ" toggleGroup="$predmet" />
       </children>
       <VBox.margin>
          <Insets bottom="-15.0" />
@@ -72,13 +66,16 @@
             <padding>
                <Insets right="10.0" />
             </padding>
+            <toggleGroup>
+               <ToggleGroup fx:id="priorita" />
+            </toggleGroup>
          </RadioButton>
-         <RadioButton fx:id="StredniRadioButton" mnemonicParsing="false" text="STŘEDNÍ">
+         <RadioButton fx:id="StredniRadioButton" mnemonicParsing="false" text="STŘEDNÍ" toggleGroup="$priorita">
             <padding>
                <Insets right="10.0" />
             </padding>
          </RadioButton>
-         <RadioButton fx:id="VysokaRadioButton" mnemonicParsing="false" text="VYSOKÁ" />
+         <RadioButton fx:id="VysokaRadioButton" mnemonicParsing="false" text="VYSOKÁ" toggleGroup="$priorita" />
       </children>
       <VBox.margin>
          <Insets bottom="-15.0" />
@@ -102,7 +99,7 @@
                <Insets left="10.0" />
             </HBox.margin>
          </Button>
-         <Button alignment="CENTER" mnemonicParsing="false" onAction="#showDetailLabel" prefHeight="25.0" prefWidth="119.0" text="Detail" textAlignment="RIGHT">
+         <Button fx:id="DetailButton" alignment="CENTER" mnemonicParsing="false" onAction="#showDetailLabel" prefHeight="25.0" prefWidth="119.0" text="Detail" textAlignment="RIGHT">
             <HBox.margin>
                <Insets left="10.0" />
             </HBox.margin></Button>
